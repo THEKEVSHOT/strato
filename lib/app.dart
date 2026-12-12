@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/settings/settings_controller.dart';
 import 'core/theme/strato_theme.dart';
 import 'core/widgets/mobile_frame.dart';
+import 'core/widgets/strato_wordmark.dart';
 import 'data/challenge_repository.dart';
 import 'features/challenges/challenge_list_screen.dart';
 import 'features/home/home_screen.dart';
@@ -71,7 +72,7 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.appTitle), centerTitle: false),
+      appBar: AppBar(title: const StratoWordmark()),
       body: IndexedStack(
         index: _index,
         children: [

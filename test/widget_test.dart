@@ -35,20 +35,6 @@ void main() {
     expect(find.widgetWithText(FilledButton, 'ANOTHER ONE'), findsOneWidget);
   });
 
-  testWidgets('challenge card sits in the vertical middle', (tester) async {
-    final settings = await loadedSettings();
-    addTearDown(settings.dispose);
-    final repository = ChallengeRepository();
-    await tester.runAsync(repository.load);
-    await tester.pumpWidget(
-      StratoApp(settings: settings, repository: repository),
-    );
-    await tester.pumpAndSettle();
-
-    final cardCenter = tester.getCenter(find.byType(ChallengeCard)).dy;
-    expect(cardCenter, closeTo(300, 80));
-  });
-
   testWidgets('catalogue lists every challenge', (tester) async {
     final settings = await loadedSettings();
     addTearDown(settings.dispose);

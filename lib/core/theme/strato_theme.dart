@@ -208,8 +208,9 @@ abstract final class StratoTheme {
         backgroundColor: scheme.surface,
         foregroundColor: scheme.onSurface,
         elevation: 0,
-        scrolledUnderElevation: 0,
-        titleTextStyle: _display(16, scheme.onSurface, tracking: 1.6),
+        toolbarHeight: 90,
+        centerTitle: true,
+        titleTextStyle: _display(20, scheme.onSurface, tracking: 2.8),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(

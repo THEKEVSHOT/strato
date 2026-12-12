@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/strato_wordmark.dart';
 import '../../data/challenge.dart';
-import '../../l10n/app_localizations.dart';
 import 'challenge_card.dart';
 
 class ChallengeDetailScreen extends StatelessWidget {
@@ -11,9 +11,8 @@ class ChallengeDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.appTitle)),
+      appBar: AppBar(title: const StratoWordmark()),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: ChallengeCard(challenge: challenge, showTips: true),
