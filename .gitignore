@@ -23,7 +23,11 @@ migrate_working_dir/
 # is commented out by default.
 #.vscode/
 
+# Local CodeGraph index
+.codegraph/
+
 # Flutter/Dart/Pub related
+/lib/l10n/app_localizations*.dart
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
