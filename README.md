@@ -24,6 +24,17 @@ flutter run -d web-server --web-hostname localhost --web-port 8080
 
 Open `http://localhost:8080`. Without Chrome installed, `web-server` is the easiest option; `flutter run -d chrome` works when Chrome is available.
 
+## Deploy to Cloudflare Pages
+
+Live at <https://strato-8vt.pages.dev> (Cloudflare Pages project `strato`).
+
+```sh
+flutter build web --release
+npx wrangler pages deploy build/web --project-name strato --branch master
+```
+
+`cf pages deploy` refuses legacy Pages projects, so use the Wrangler command Cloudflare points to instead. This uploads to Pages, not Workers. No Wrangler config is committed.
+
 ## Checks
 
 ```sh

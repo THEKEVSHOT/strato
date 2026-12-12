@@ -9,3 +9,4 @@
 - `DESIGN.md` is a web reference: use its visual tokens (including §6) via `lib/core/theme/strato_theme.dart`, not its browser-specific behavior. Strato intentionally offers a saved System/Light/Dark choice. Bundled Oswald tops out at 700, not the spec’s 800.
 - Verify from the root with `flutter analyze` and `flutter test`; run `flutter test test/widget_test.dart` for the app flows. Widget tests using the real catalogue preload it via `tester.runAsync` before settling animated screens.
 - When interacting with Cloudflare, use the `cf` CLI unless the project has a Wrangler configuration file.
+- Web deploys target the Cloudflare **Pages** project `strato` at <https://strato-8vt.pages.dev>, never Workers. `cf pages deploy` explicitly refuses legacy Pages; the supported path is `flutter build web --release && npx wrangler pages deploy build/web --project-name strato --branch master`.
