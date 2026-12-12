@@ -48,30 +48,8 @@
     ]
   },
   {
-    "id": "the-red-thread",
-    "number": 3,
-    "duration": {
-      "value": 30,
-      "unit": "minutes"
-    },
-    "title": {
-      "en": "The Red Thread",
-      "es": "El hilo rojo"
-    },
-    "description": {
-      "en": "Walk your neighbourhood and photograph only red: a coat, a sign, a brake light. Let one colour hold the whole series together.",
-      "es": "Recorre tu barrio y fotografía solo el rojo: un abrigo, un cartel, una luz de freno. Deja que un solo color una toda la serie."
-    },
-    "tips": [
-      {
-        "en": "The smaller and more isolated the red, the stronger the frame.",
-        "es": "Cuanto más pequeño y aislado sea el rojo, más fuerte será el encuadre."
-      }
-    ]
-  },
-  {
     "id": "reflections-only",
-    "number": 4,
+    "number": 3,
     "duration": {
       "value": 40,
       "unit": "minutes"
@@ -92,30 +70,8 @@
     ]
   },
   {
-    "id": "rush-hour-river",
-    "number": 5,
-    "duration": {
-      "value": 35,
-      "unit": "minutes"
-    },
-    "title": {
-      "en": "Rush Hour River",
-      "es": "Río de hora punta"
-    },
-    "description": {
-      "en": "Stand still in the busiest flow of people you can find. Use a slow shutter and find one still figure in the current of motion.",
-      "es": "Quédate quieto en el flujo de gente más concurrido que encuentres. Usa una velocidad lenta y encuentra una figura inmóvil en la corriente de movimiento."
-    },
-    "tips": [
-      {
-        "en": "Brace against a wall and try shutter speeds around 1/15s.",
-        "es": "Apóyate en una pared y prueba velocidades cercanas a 1/15s."
-      }
-    ]
-  },
-  {
     "id": "strangers-hands",
-    "number": 6,
+    "number": 4,
     "duration": {
       "value": 25,
       "unit": "minutes"
@@ -137,7 +93,7 @@
   },
   {
     "id": "frame-in-frame",
-    "number": 7,
+    "number": 5,
     "duration": {
       "value": 2,
       "unit": "days"
@@ -154,24 +110,6 @@
       {
         "en": "Expose for the scene inside the frame, not the dark edges around it.",
         "es": "Expone para la escena dentro del marco, no para los bordes oscuros que lo rodean."
-      }
-    ]
-  },
-  {
-    "id": "last-light-silhouettes",
-    "number": 8,
-    "title": {
-      "en": "Last Light Silhouettes",
-      "es": "Siluetas de última luz"
-    },
-    "description": {
-      "en": "At sunset, place people between you and the brightest part of the sky until they become pure shapes crossing your frame. No time limit: stay until the light is gone.",
-      "es": "Al atardecer, coloca a las personas entre tú y la parte más brillante del cielo hasta que se conviertan en formas puras cruzando tu encuadre. Sin límite de tiempo: quédate hasta que se vaya la luz."
-    },
-    "tips": [
-      {
-        "en": "Underexpose by one or two stops to keep the silhouettes solid.",
-        "es": "Subexpone uno o dos pasos para mantener las siluetas sólidas."
       }
     ]
   }
