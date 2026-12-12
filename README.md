@@ -29,7 +29,7 @@ Open `http://localhost:8080`. Without Chrome installed, `web-server` is the easi
 Live at <https://strato-8vt.pages.dev> (Cloudflare Pages project `strato`).
 
 ```sh
-flutter analyze && flutter test && flutter build web --release && \
+flutter analyze && flutter test && flutter build web --release --web-content-hash && \
   npx wrangler pages deploy build/web --project-name strato --branch master
 ```
 

@@ -27,7 +27,7 @@ jobs:
       - run: flutter gen-l10n
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build web --release
+      - run: flutter build web --release --web-content-hash
 
       - uses: cloudflare/wrangler-action@v3
         with:
