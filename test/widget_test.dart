@@ -182,7 +182,7 @@ void main() {
     final settings = await loadedSettings();
     addTearDown(settings.dispose);
     final repository = ChallengeRepository();
-    await tester.runAsync(repository.load);
+    final challenges = await tester.runAsync(repository.load);
     await tester.pumpWidget(
       StratoApp(settings: settings, repository: repository),
     );
@@ -192,7 +192,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('ALL CHALLENGES'), findsOneWidget);
-    expect(find.text('8 challenges to take to the street'), findsOneWidget);
+    expect(
+      find.text('${challenges!.length} challenges to take to the street'),
+      findsOneWidget,
+    );
     expect(find.textContaining('CHALLENGE #1'), findsOneWidget);
     expect(find.textContaining('1 HOUR'), findsOneWidget);
     await tester.tap(find.text('HARD LIGHT, LONG SHADOWS'));

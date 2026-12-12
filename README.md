@@ -33,7 +33,7 @@ flutter analyze && flutter test && flutter build web --release && \
   npx wrangler pages deploy build/web --project-name strato --branch master
 ```
 
-`cf pages deploy` refuses legacy Pages projects, so use the Wrangler command Cloudflare points to instead. This uploads to Pages, not Workers. No Wrangler config is committed. If you have access to multiple Cloudflare accounts, set `CLOUDFLARE_ACCOUNT_ID` to the account that owns the Pages project.
+`cf pages deploy` refuses legacy Pages projects, so use the Wrangler command Cloudflare points to instead. This uploads to Pages, not Workers. No Wrangler config is committed. If you have access to multiple Cloudflare accounts, set `CLOUDFLARE_ACCOUNT_ID` to the account that owns the Pages project. Pushes to `master` and `pre-release` run `.github/workflows/deploy-web.yml` using the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` GitHub secrets.
 
 ## Android release signing
 
