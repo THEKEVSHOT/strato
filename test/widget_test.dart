@@ -1,30 +1,128 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:strato/app.dart';
+import 'package:strato/core/settings/settings_controller.dart';
+import 'package:strato/core/widgets/mobile_frame.dart';
+import 'package:strato/data/challenge_repository.dart';
+import 'package:strato/features/challenges/challenge_card.dart';
 
-import 'package:strato/main.dart';
+Future<SettingsController> loadedSettings() async {
+  SharedPreferences.setMockInitialValues({});
+  final settings = SettingsController();
+  await settings.load();
+  return settings;
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('app opens on a challenge and can draw another', (tester) async {
+    final settings = await loadedSettings();
+    addTearDown(settings.dispose);
+    final repository = ChallengeRepository();
+    await tester.runAsync(repository.load);
+    await tester.pumpWidget(
+      StratoApp(settings: settings, repository: repository),
+    );
+    await tester.pumpAndSettle();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.byType(ChallengeCard), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'ANOTHER ONE'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    await tester.tap(find.widgetWithText(FilledButton, 'ANOTHER ONE'));
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.byType(ChallengeCard), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'ANOTHER ONE'), findsOneWidget);
+  });
+
+  testWidgets('challenge card sits in the vertical middle', (tester) async {
+    final settings = await loadedSettings();
+    addTearDown(settings.dispose);
+    final repository = ChallengeRepository();
+    await tester.runAsync(repository.load);
+    await tester.pumpWidget(
+      StratoApp(settings: settings, repository: repository),
+    );
+    await tester.pumpAndSettle();
+
+    final cardCenter = tester.getCenter(find.byType(ChallengeCard)).dy;
+    expect(cardCenter, closeTo(300, 80));
+  });
+
+  testWidgets('catalogue lists every challenge', (tester) async {
+    final settings = await loadedSettings();
+    addTearDown(settings.dispose);
+    final repository = ChallengeRepository();
+    await tester.runAsync(repository.load);
+    await tester.pumpWidget(
+      StratoApp(settings: settings, repository: repository),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Challenges').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('ALL CHALLENGES'), findsOneWidget);
+    expect(find.text('8 challenges to take to the street'), findsOneWidget);
+    expect(find.textContaining('CHALLENGE #1'), findsOneWidget);
+    expect(find.textContaining('1 HOUR'), findsOneWidget);
+    await tester.tap(find.text('HARD LIGHT, LONG SHADOWS'));
+    await tester.pumpAndSettle();
+    expect(find.text('FIELD NOTES'), findsOneWidget);
+  });
+
+  testWidgets('settings switch the app to Spanish and dark mode', (
+    tester,
+  ) async {
+    final settings = await loadedSettings();
+    addTearDown(settings.dispose);
+    final repository = ChallengeRepository();
+    await tester.runAsync(repository.load);
+    await tester.pumpWidget(
+      StratoApp(settings: settings, repository: repository),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Dark'));
+    await tester.pumpAndSettle();
+    final languageChoice = find.text('Spanish');
+    await tester.drag(
+      find.byType(ListView).hitTestable(),
+      const Offset(0, -300),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(languageChoice);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ajustes'), findsOneWidget);
+    expect(
+      Theme.of(tester.element(find.text('Ajustes'))).brightness,
+      Brightness.dark,
+    );
+    await tester.tap(find.text('Aleatorio'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(FilledButton, 'OTRO RETO'), findsOneWidget);
+  });
+
+  testWidgets('web layout stays phone-width on a wide screen', (tester) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final settings = await loadedSettings();
+    addTearDown(settings.dispose);
+    final repository = ChallengeRepository();
+    await tester.runAsync(repository.load);
+    await tester.pumpWidget(
+      StratoApp(settings: settings, repository: repository, mobileFrame: true),
+    );
+    await tester.pumpAndSettle();
+
+    final scaffold = find.byType(Scaffold);
+    expect(tester.getSize(scaffold).width, MobileFrame.maxWidth);
+    expect(tester.getTopLeft(scaffold).dx, (1200 - MobileFrame.maxWidth) / 2);
+    expect(tester.getSize(scaffold).height, 900);
   });
 }

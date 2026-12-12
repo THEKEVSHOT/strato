@@ -1,0 +1,64 @@
+{
+  "@@locale": "es",
+  "appTitle": "STRATO",
+  "navRandom": "Aleatorio",
+  "navChallenges": "Retos",
+  "navSettings": "Ajustes",
+  "homeTitle": "RETOS DE FOTOGRAFÍA CALLEJERA",
+  "homeSubtitle": "Un reto. Una caminata. Sin excusas.",
+  "randomButton": "Aleatorio",
+  "randomAgainButton": "Otro reto",
+  "challengesTitle": "TODOS LOS RETOS",
+  "challengesSubtitle": "{count} retos para llevar a la calle",
+  "@challengesSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsTitle": "AJUSTES",
+  "themeLabel": "TEMA",
+  "themeSystem": "Sistema",
+  "themeLight": "Claro",
+  "themeDark": "Oscuro",
+  "languageLabel": "IDIOMA",
+  "languageSystem": "Sistema",
+  "languageEnglish": "English",
+  "languageSpanish": "Español",
+  "challengeNumber": "Reto #{number}",
+  "@challengeNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{count, plural, =1{1 minuto} other{{count} minutos}}",
+  "@durationMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{count, plural, =1{1 hora} other{{count} horas}}",
+  "@durationHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationDays": "{count, plural, =1{1 día} other{{count} días}}",
+  "@durationDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tipsLabel": "NOTAS DE CAMPO",
+  "loadError": "No se pudieron cargar los retos",
+  "retryButton": "Reintentar"
+}

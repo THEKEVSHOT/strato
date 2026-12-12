@@ -1,17 +1,34 @@
-# strato
+# Strato
 
-A new Flutter project.
+Strato is an Android-first Flutter app for street photography. Draw a random prompt, browse the offline catalogue, or open a challenge for field notes. The app supports English and Spanish and remembers your language and theme choices.
 
-## Getting Started
+## Run locally
 
-This project is a starting point for a Flutter application.
+With Flutter 3.50 / Dart 3.14 and an Android device or emulator:
 
-A few resources to get you started if this is your first Flutter project:
+```sh
+flutter pub get
+flutter gen-l10n
+flutter run -d <android-device-id>
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Use `flutter devices` to find the ID. iOS is deferred.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Run on the web
+
+The web build keeps a 480 px mobile layout centered on desktop screens.
+
+```sh
+flutter run -d web-server --web-hostname localhost --web-port 8080
+```
+
+Open `http://localhost:8080`. Without Chrome installed, `web-server` is the easiest option; `flutter run -d chrome` works when Chrome is available.
+
+## Checks
+
+```sh
+flutter analyze
+flutter test
+```
+
+Edit `assets/challenges.json` to add challenges and `lib/l10n/*.arb` to change interface copy. See `DESIGN.md` for the light and dark visual system.

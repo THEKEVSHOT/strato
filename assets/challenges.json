@@ -1,0 +1,210 @@
+[
+  {
+    "id": "hard-light-long-shadows",
+    "number": 1,
+    "tags": [
+      "light",
+      "composition"
+    ],
+    "duration": {
+      "value": 45,
+      "unit": "minutes"
+    },
+    "title": {
+      "en": "Hard Light, Long Shadows",
+      "es": "Luz dura, sombras largas"
+    },
+    "description": {
+      "en": "Shoot in the hour after sunrise or before sunset. Make a stranger's shadow the subject, not the person casting it.",
+      "es": "Fotografía en la hora posterior al amanecer o previa al atardecer. Haz que la sombra de un desconocido sea el sujeto, no la persona que la proyecta."
+    },
+    "tips": [
+      {
+        "en": "Expose for the highlights and let the shadows go black.",
+        "es": "Expone para las altas luces y deja que las sombras se vuelvan negras."
+      },
+      {
+        "en": "Wait at a crossing where shadows stretch across the frame.",
+        "es": "Espera en un cruce donde las sombras se estiren a través del encuadre."
+      }
+    ]
+  },
+  {
+    "id": "one-corner-one-hour",
+    "number": 2,
+    "tags": [
+      "patience",
+      "layering"
+    ],
+    "duration": {
+      "value": 1,
+      "unit": "hours"
+    },
+    "title": {
+      "en": "One Corner, One Hour",
+      "es": "Una esquina, una hora"
+    },
+    "description": {
+      "en": "Pick a single street corner and stay for an hour. Do not chase scenes: wait for a frame with three layers — foreground, subject, background.",
+      "es": "Elige una sola esquina y quédate una hora. No persigas escenas: espera un encuadre con tres capas: primer plano, sujeto y fondo."
+    },
+    "tips": [
+      {
+        "en": "Choose the background first, then let people walk into it.",
+        "es": "Elige primero el fondo y deja que la gente entre en él."
+      }
+    ]
+  },
+  {
+    "id": "the-red-thread",
+    "number": 3,
+    "tags": [
+      "color",
+      "observation"
+    ],
+    "duration": {
+      "value": 30,
+      "unit": "minutes"
+    },
+    "title": {
+      "en": "The Red Thread",
+      "es": "El hilo rojo"
+    },
+    "description": {
+      "en": "Walk your neighbourhood and photograph only red: a coat, a sign, a brake light. Let one colour hold the whole series together.",
+      "es": "Recorre tu barrio y fotografía solo el rojo: un abrigo, un cartel, una luz de freno. Deja que un solo color una toda la serie."
+    },
+    "tips": [
+      {
+        "en": "The smaller and more isolated the red, the stronger the frame.",
+        "es": "Cuanto más pequeño y aislado sea el rojo, más fuerte será el encuadre."
+      }
+    ]
+  },
+  {
+    "id": "reflections-only",
+    "number": 4,
+    "tags": [
+      "reflections",
+      "abstraction"
+    ],
+    "duration": {
+      "value": 40,
+      "unit": "minutes"
+    },
+    "title": {
+      "en": "Reflections Only",
+      "es": "Solo reflejos"
+    },
+    "description": {
+      "en": "Shoot the street without pointing the camera at it: windows, puddles, mirrors and polished metal are your only subjects.",
+      "es": "Fotografía la calle sin apuntar la cámara hacia ella: ventanas, charcos, espejos y metal pulido son tus únicos sujetos."
+    },
+    "tips": [
+      {
+        "en": "Get close to the glass to merge the reflection with what is behind it.",
+        "es": "Acércate al cristal para fusionar el reflejo con lo que hay detrás."
+      }
+    ]
+  },
+  {
+    "id": "rush-hour-river",
+    "number": 5,
+    "tags": [
+      "movement",
+      "crowds"
+    ],
+    "duration": {
+      "value": 35,
+      "unit": "minutes"
+    },
+    "title": {
+      "en": "Rush Hour River",
+      "es": "Río de hora punta"
+    },
+    "description": {
+      "en": "Stand still in the busiest flow of people you can find. Use a slow shutter and find one still figure in the current of motion.",
+      "es": "Quédate quieto en el flujo de gente más concurrido que encuentres. Usa una velocidad lenta y encuentra una figura inmóvil en la corriente de movimiento."
+    },
+    "tips": [
+      {
+        "en": "Brace against a wall and try shutter speeds around 1/15s.",
+        "es": "Apóyate en una pared y prueba velocidades cercanas a 1/15s."
+      }
+    ]
+  },
+  {
+    "id": "strangers-hands",
+    "number": 6,
+    "tags": [
+      "detail",
+      "gesture"
+    ],
+    "duration": {
+      "value": 25,
+      "unit": "minutes"
+    },
+    "title": {
+      "en": "Hands Tell It",
+      "es": "Las manos lo cuentan"
+    },
+    "description": {
+      "en": "Tell a story using only hands: working, waiting, holding, letting go. No faces allowed in the frame.",
+      "es": "Cuenta una historia usando solo manos: trabajando, esperando, sosteniendo, soltando. No se permiten rostros en el encuadre."
+    },
+    "tips": [
+      {
+        "en": "Markets, bus stops and cafés are full of unguarded gestures.",
+        "es": "Los mercados, las paradas de autobús y los cafés están llenos de gestos desprevenidos."
+      }
+    ]
+  },
+  {
+    "id": "frame-in-frame",
+    "number": 7,
+    "tags": [
+      "composition",
+      "geometry"
+    ],
+    "duration": {
+      "value": 2,
+      "unit": "days"
+    },
+    "title": {
+      "en": "A Frame Inside the Frame",
+      "es": "Un marco dentro del marco"
+    },
+    "description": {
+      "en": "Shoot through doorways, arches, windows or gaps in fences. Every image must contain a complete inner frame around your subject.",
+      "es": "Fotografía a través de puertas, arcos, ventanas o huecos en vallas. Cada imagen debe contener un marco interior completo alrededor del sujeto."
+    },
+    "tips": [
+      {
+        "en": "Expose for the scene inside the frame, not the dark edges around it.",
+        "es": "Expone para la escena dentro del marco, no para los bordes oscuros que lo rodean."
+      }
+    ]
+  },
+  {
+    "id": "last-light-silhouettes",
+    "number": 8,
+    "tags": [
+      "silhouette",
+      "light"
+    ],
+    "title": {
+      "en": "Last Light Silhouettes",
+      "es": "Siluetas de última luz"
+    },
+    "description": {
+      "en": "At sunset, place people between you and the brightest part of the sky until they become pure shapes crossing your frame. No time limit: stay until the light is gone.",
+      "es": "Al atardecer, coloca a las personas entre tú y la parte más brillante del cielo hasta que se conviertan en formas puras cruzando tu encuadre. Sin límite de tiempo: quédate hasta que se vaya la luz."
+    },
+    "tips": [
+      {
+        "en": "Underexpose by one or two stops to keep the silhouettes solid.",
+        "es": "Subexpone uno o dos pasos para mantener las siluetas sólidas."
+      }
+    ]
+  }
+]

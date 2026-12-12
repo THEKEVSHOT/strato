@@ -1,0 +1,64 @@
+{
+  "@@locale": "en",
+  "appTitle": "STRATO",
+  "navRandom": "Random",
+  "navChallenges": "Challenges",
+  "navSettings": "Settings",
+  "homeTitle": "STREET PHOTOGRAPHY CHALLENGES",
+  "homeSubtitle": "One challenge. One walk. No excuses.",
+  "randomButton": "Random",
+  "randomAgainButton": "Another one",
+  "challengesTitle": "ALL CHALLENGES",
+  "challengesSubtitle": "{count} challenges to take to the street",
+  "@challengesSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsTitle": "SETTINGS",
+  "themeLabel": "THEME",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "languageLabel": "LANGUAGE",
+  "languageSystem": "System",
+  "languageEnglish": "English",
+  "languageSpanish": "Spanish",
+  "challengeNumber": "Challenge #{number}",
+  "@challengeNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@durationMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@durationHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@durationDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tipsLabel": "FIELD NOTES",
+  "loadError": "Failed to load challenges",
+  "retryButton": "Retry"
+}
