@@ -9,9 +9,13 @@ class LocalizedText {
   final Map<String, String> values;
 
   factory LocalizedText.fromJson(Map<String, dynamic> json) {
-    return LocalizedText(
-      json.map((key, value) => MapEntry(key, value as String)),
-    );
+    final values = Map<String, String>.from(json);
+    for (final language in ['en', 'es']) {
+      if (values[language]?.trim().isNotEmpty != true) {
+        throw FormatException('Missing challenge translation: $language');
+      }
+    }
+    return LocalizedText(values);
   }
 
   String resolve(Locale locale) =>
@@ -29,14 +33,12 @@ class ChallengeDuration {
   final DurationUnit unit;
 
   factory ChallengeDuration.fromJson(Map<String, dynamic> json) {
-    return ChallengeDuration(
-      value: json['value'] as int,
-      unit: switch (json['unit']) {
-        'hours' => DurationUnit.hours,
-        'days' => DurationUnit.days,
-        _ => DurationUnit.minutes,
-      },
-    );
+    final value = json['value'];
+    final unit = DurationUnit.values.asNameMap()[json['unit']];
+    if (value is! int || value <= 0 || unit == null) {
+      throw const FormatException('Invalid challenge duration');
+    }
+    return ChallengeDuration(value: value, unit: unit);
   }
 }
 
@@ -46,7 +48,6 @@ class Challenge {
     required this.number,
     required this.title,
     required this.description,
-    required this.tags,
     required this.duration,
     required this.tips,
   });
@@ -58,9 +59,6 @@ class Challenge {
   final int number;
   final LocalizedText title;
   final LocalizedText description;
-
-  /// Language-neutral keywords (lowercase, no spaces beyond single words).
-  final List<String> tags;
 
   /// Null when the challenge has no suggested time limit.
   final ChallengeDuration? duration;
@@ -74,7 +72,6 @@ class Challenge {
       description: LocalizedText.fromJson(
         json['description'] as Map<String, dynamic>,
       ),
-      tags: (json['tags'] as List<dynamic>).cast<String>(),
       duration: json['duration'] == null
           ? null
           : ChallengeDuration.fromJson(

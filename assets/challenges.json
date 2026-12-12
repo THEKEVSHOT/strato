@@ -2,10 +2,6 @@
   {
     "id": "hard-light-long-shadows",
     "number": 1,
-    "tags": [
-      "light",
-      "composition"
-    ],
     "duration": {
       "value": 45,
       "unit": "minutes"
@@ -32,10 +28,6 @@
   {
     "id": "one-corner-one-hour",
     "number": 2,
-    "tags": [
-      "patience",
-      "layering"
-    ],
     "duration": {
       "value": 1,
       "unit": "hours"
@@ -58,10 +50,6 @@
   {
     "id": "the-red-thread",
     "number": 3,
-    "tags": [
-      "color",
-      "observation"
-    ],
     "duration": {
       "value": 30,
       "unit": "minutes"
@@ -84,10 +72,6 @@
   {
     "id": "reflections-only",
     "number": 4,
-    "tags": [
-      "reflections",
-      "abstraction"
-    ],
     "duration": {
       "value": 40,
       "unit": "minutes"
@@ -110,10 +94,6 @@
   {
     "id": "rush-hour-river",
     "number": 5,
-    "tags": [
-      "movement",
-      "crowds"
-    ],
     "duration": {
       "value": 35,
       "unit": "minutes"
@@ -136,10 +116,6 @@
   {
     "id": "strangers-hands",
     "number": 6,
-    "tags": [
-      "detail",
-      "gesture"
-    ],
     "duration": {
       "value": 25,
       "unit": "minutes"
@@ -162,10 +138,6 @@
   {
     "id": "frame-in-frame",
     "number": 7,
-    "tags": [
-      "composition",
-      "geometry"
-    ],
     "duration": {
       "value": 2,
       "unit": "days"
@@ -188,10 +160,6 @@
   {
     "id": "last-light-silhouettes",
     "number": 8,
-    "tags": [
-      "silhouette",
-      "light"
-    ],
     "title": {
       "en": "Last Light Silhouettes",
       "es": "Siluetas de última luz"

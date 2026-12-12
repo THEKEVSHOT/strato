@@ -20,7 +20,6 @@ class _HomeScreenState extends State<HomeScreen> {
   Challenge? _current;
   bool _loading = true;
   bool _failed = false;
-  bool _animateSwap = false;
 
   @override
   void initState() {
@@ -33,8 +32,6 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       _loading = true;
       _failed = false;
-      // The first draw should appear without motion; only redraws crossfade.
-      _animateSwap = _current != null;
     });
     try {
       final challenge = await widget.repository.random(
@@ -56,8 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final l10n = AppLocalizations.of(context);
     final current = _current;
     final retrying = current == null && _failed;
-    final swapDuration =
-        !_animateSwap || MediaQuery.disableAnimationsOf(context)
+    final swapDuration = MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
         : const Duration(milliseconds: 220);
 
@@ -85,39 +81,50 @@ class _HomeScreenState extends State<HomeScreen> {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 32),
-                AnimatedSwitcher(
-                  duration: swapDuration,
-                  switchInCurve: Curves.easeOutCubic,
-                  switchOutCurve: Curves.easeInCubic,
-                  transitionBuilder: (child, animation) {
-                    return FadeTransition(
-                      opacity: animation,
-                      child: SlideTransition(
-                        position: Tween<Offset>(
-                          begin: const Offset(0, 0.02),
-                          end: Offset.zero,
-                        ).animate(animation),
-                        child: child,
-                      ),
-                    );
-                  },
-                  layoutBuilder: (currentChild, previousChildren) => Stack(
-                    alignment: Alignment.topCenter,
-                    children: [...previousChildren, ?currentChild],
-                  ),
-                  child: current != null
-                      ? ChallengeCard(
-                          key: ValueKey(current.id),
-                          challenge: current,
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (_) =>
-                                  ChallengeDetailScreen(challenge: current),
+                if (current == null)
+                  _buildStatus(theme, l10n)
+                else
+                  AnimatedSwitcher(
+                    duration: swapDuration,
+                    switchInCurve: Curves.easeOutCubic,
+                    switchOutCurve: Curves.easeInCubic,
+                    transitionBuilder: (child, animation) {
+                      return FadeTransition(
+                        opacity: animation,
+                        child: SlideTransition(
+                          position: Tween<Offset>(
+                            begin: const Offset(0, 0.02),
+                            end: Offset.zero,
+                          ).animate(animation),
+                          child: child,
+                        ),
+                      );
+                    },
+                    layoutBuilder: (currentChild, previousChildren) => Stack(
+                      alignment: Alignment.topCenter,
+                      children: [
+                        // An outgoing card must not be tapped or announced while
+                        // it fades behind the new one.
+                        for (final child in previousChildren)
+                          ExcludeFocus(
+                            child: IgnorePointer(
+                              child: ExcludeSemantics(child: child),
                             ),
                           ),
-                        )
-                      : _buildStatus(theme, l10n),
-                ),
+                        ?currentChild,
+                      ],
+                    ),
+                    child: ChallengeCard(
+                      key: ValueKey(current.id),
+                      challenge: current,
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              ChallengeDetailScreen(challenge: current),
+                        ),
+                      ),
+                    ),
+                  ),
                 if (_failed && current != null) ...[
                   const SizedBox(height: 12),
                   Semantics(

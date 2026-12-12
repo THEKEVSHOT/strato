@@ -1,4 +1,4 @@
-package com.example.strato
+package com.thekevshot.strato
 
 import io.flutter.embedding.android.FlutterActivity
 

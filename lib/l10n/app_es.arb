@@ -60,5 +60,6 @@
   },
   "tipsLabel": "NOTAS DE CAMPO",
   "loadError": "No se pudieron cargar los retos",
-  "retryButton": "Reintentar"
+  "retryButton": "Reintentar",
+  "settingsSaveError": "No se pudo guardar. Tu elección durará hasta que cierres la app."
 }

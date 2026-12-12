@@ -60,5 +60,6 @@
   },
   "tipsLabel": "FIELD NOTES",
   "loadError": "Failed to load challenges",
-  "retryButton": "Retry"
+  "retryButton": "Retry",
+  "settingsSaveError": "Couldn't save. Your choice lasts until you close the app."
 }

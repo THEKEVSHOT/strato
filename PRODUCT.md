@@ -22,7 +22,8 @@ A small, offline, bilingual deck of curated street-photography prompts: no accou
 
 - Used one-handed on a phone, outdoors, between shots.
 - The web version is deployed to Cloudflare Pages and opened on phones and desktops; on desktop it is framed at mobile width.
-- Works fully offline: prompts and fonts are bundled, settings stay on the device.
+- Works fully offline on Android: prompts and fonts are bundled, settings stay on the device.
+- The web build is an online preview; offline use is an Android promise, not a web one.
 - iOS is deferred; the scaffold exists but is not an active target.
 
 ## Capabilities and Constraints

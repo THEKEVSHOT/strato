@@ -27,9 +27,25 @@ class ChallengeRepository {
 
   static List<Challenge> parse(String raw) {
     final decoded = jsonDecode(raw) as List<dynamic>;
-    return decoded
-        .map((item) => Challenge.fromJson(item as Map<String, dynamic>))
-        .toList();
+    if (decoded.isEmpty) {
+      throw const FormatException('The challenge catalogue is empty');
+    }
+    final ids = <String>{};
+    final numbers = <int>{};
+    return decoded.map((item) {
+      final challenge = Challenge.fromJson(item as Map<String, dynamic>);
+      if (challenge.id.trim().isEmpty || !ids.add(challenge.id)) {
+        throw FormatException(
+          'Invalid or duplicate challenge ID: ${challenge.id}',
+        );
+      }
+      if (challenge.number <= 0 || !numbers.add(challenge.number)) {
+        throw FormatException(
+          'Invalid or duplicate challenge number: ${challenge.number}',
+        );
+      }
+      return challenge;
+    }).toList();
   }
 
   Future<Challenge> random({String? excludingId}) async {

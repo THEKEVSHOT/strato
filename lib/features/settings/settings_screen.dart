@@ -28,8 +28,14 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(height: 8),
             RadioGroup<ThemeMode>(
               groupValue: controller.themeMode,
-              onChanged: (mode) {
-                if (mode != null) controller.setThemeMode(mode);
+              onChanged: (mode) async {
+                if (mode != null) {
+                  await _save(
+                    context,
+                    controller.setThemeMode(mode),
+                    () => controller.setThemeMode(controller.themeMode),
+                  );
+                }
               },
               child: Column(
                 children: [
@@ -54,9 +60,15 @@ class SettingsScreen extends StatelessWidget {
             // '' encodes "follow the device" (SettingsController.locale == null).
             RadioGroup<String>(
               groupValue: controller.locale?.languageCode ?? '',
-              onChanged: (code) => controller.setLocale(
-                code == null || code.isEmpty ? null : Locale(code),
-              ),
+              onChanged: (code) async {
+                await _save(
+                  context,
+                  controller.setLocale(
+                    code == null || code.isEmpty ? null : Locale(code),
+                  ),
+                  () => controller.setLocale(controller.locale),
+                );
+              },
               child: Column(
                 children: [
                   RadioListTile<String>(
@@ -77,6 +89,26 @@ class SettingsScreen extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+
+  Future<void> _save(
+    BuildContext context,
+    Future<bool> write,
+    Future<bool> Function() retry,
+  ) async {
+    if (await write || !context.mounted) return;
+    final l10n = AppLocalizations.of(context);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(l10n.settingsSaveError),
+        action: SnackBarAction(
+          label: l10n.retryButton,
+          onPressed: () {
+            if (context.mounted) _save(context, retry(), retry);
+          },
+        ),
+      ),
     );
   }
 }

@@ -9,19 +9,14 @@ import 'package:material_ui/material_ui.dart';
 class StratoTokens extends ThemeExtension<StratoTokens> {
   const StratoTokens({
     required this.muted,
-    required this.tertiary,
     required this.hairline,
     required this.fieldBorder,
     required this.skeleton,
     required this.surfaceAlt,
-    required this.fieldError,
   });
 
   /// Steel Gray (light) / Ash Gray (dark): helper and metadata text.
   final Color muted;
-
-  /// Whisper Gray (light) / Mist Gray (dark): tertiary text.
-  final Color tertiary;
 
   /// Hairline Gray (light) / Charcoal Veil (dark): 1px dividers.
   final Color hairline;
@@ -35,47 +30,36 @@ class StratoTokens extends ThemeExtension<StratoTokens> {
   /// Off-White (light) / Obsidian Surface (dark): subtle surface fill.
   final Color surfaceAlt;
 
-  /// Form Error Red (light) / Soft Coral (dark): field-level errors.
-  final Color fieldError;
-
   static const light = StratoTokens(
     muted: Color(0xFF666666),
-    tertiary: Color(0xFF999999),
     hairline: Color(0xFFE0E0E0),
     fieldBorder: Color(0xFFCCCCCC),
     skeleton: Color(0xFFF0F0F0),
     surfaceAlt: Color(0xFFF5F5F5),
-    fieldError: Color(0xFFB00020),
   );
 
   static const dark = StratoTokens(
     muted: Color(0xFF8A8A8A),
-    tertiary: Color(0xFF6A6A6A),
     hairline: Color(0xFF2A2A2A),
     fieldBorder: Color(0xFF3A3A3A),
     skeleton: Color(0xFF1A1A1A),
     surfaceAlt: Color(0xFF141414),
-    fieldError: Color(0xFFFF8A8A),
   );
 
   @override
   StratoTokens copyWith({
     Color? muted,
-    Color? tertiary,
     Color? hairline,
     Color? fieldBorder,
     Color? skeleton,
     Color? surfaceAlt,
-    Color? fieldError,
   }) {
     return StratoTokens(
       muted: muted ?? this.muted,
-      tertiary: tertiary ?? this.tertiary,
       hairline: hairline ?? this.hairline,
       fieldBorder: fieldBorder ?? this.fieldBorder,
       skeleton: skeleton ?? this.skeleton,
       surfaceAlt: surfaceAlt ?? this.surfaceAlt,
-      fieldError: fieldError ?? this.fieldError,
     );
   }
 
@@ -84,12 +68,10 @@ class StratoTokens extends ThemeExtension<StratoTokens> {
     if (other == null) return this;
     return StratoTokens(
       muted: Color.lerp(muted, other.muted, t)!,
-      tertiary: Color.lerp(tertiary, other.tertiary, t)!,
       hairline: Color.lerp(hairline, other.hairline, t)!,
       fieldBorder: Color.lerp(fieldBorder, other.fieldBorder, t)!,
       skeleton: Color.lerp(skeleton, other.skeleton, t)!,
       surfaceAlt: Color.lerp(surfaceAlt, other.surfaceAlt, t)!,
-      fieldError: Color.lerp(fieldError, other.fieldError, t)!,
     );
   }
 }

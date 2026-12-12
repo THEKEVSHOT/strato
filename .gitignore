@@ -26,6 +26,9 @@ migrate_working_dir/
 # Local CodeGraph index
 .codegraph/
 
+# Local Cloudflare deploy cache
+.wrangler/
+
 # Flutter/Dart/Pub related
 /lib/l10n/app_localizations*.dart
 **/doc/api/
