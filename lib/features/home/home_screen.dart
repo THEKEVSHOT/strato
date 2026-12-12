@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/theme/strato_theme.dart';
 import '../../data/challenge.dart';
 import '../../data/challenge_repository.dart';
 import '../../l10n/app_localizations.dart';
@@ -19,6 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Challenge? _current;
   bool _loading = true;
   bool _failed = false;
+  bool _animateSwap = false;
 
   @override
   void initState() {
@@ -31,6 +33,8 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       _loading = true;
       _failed = false;
+      // The first draw should appear without motion; only redraws crossfade.
+      _animateSwap = _current != null;
     });
     try {
       final challenge = await widget.repository.random(
@@ -51,69 +55,134 @@ class _HomeScreenState extends State<HomeScreen> {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
     final current = _current;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l10n.homeTitle,
-            style: theme.textTheme.displayLarge,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            l10n.homeSubtitle,
-            style: theme.textTheme.bodySmall,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 60),
-          if (current == null)
-            if (_loading)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 48),
-                child: Center(child: CircularProgressIndicator()),
-              )
-            else if (_failed)
-              Text(
-                l10n.loadError,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: theme.colorScheme.error,
+    final retrying = current == null && _failed;
+    final swapDuration =
+        !_animateSwap || MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 220);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.homeTitle,
+                    style: theme.textTheme.displayLarge,
+                    textAlign: TextAlign.center,
+                  ),
                 ),
-                textAlign: TextAlign.center,
-              )
-            else
-              const SizedBox.shrink()
-          else
-            ChallengeCard(
-              challenge: current,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => ChallengeDetailScreen(challenge: current),
+                const SizedBox(height: 8),
+                Text(
+                  l10n.homeSubtitle,
+                  style: theme.textTheme.bodySmall,
+                  textAlign: TextAlign.center,
                 ),
+                const SizedBox(height: 32),
+                AnimatedSwitcher(
+                  duration: swapDuration,
+                  switchInCurve: Curves.easeOutCubic,
+                  switchOutCurve: Curves.easeInCubic,
+                  transitionBuilder: (child, animation) {
+                    return FadeTransition(
+                      opacity: animation,
+                      child: SlideTransition(
+                        position: Tween<Offset>(
+                          begin: const Offset(0, 0.02),
+                          end: Offset.zero,
+                        ).animate(animation),
+                        child: child,
+                      ),
+                    );
+                  },
+                  layoutBuilder: (currentChild, previousChildren) => Stack(
+                    alignment: Alignment.topCenter,
+                    children: [...previousChildren, ?currentChild],
+                  ),
+                  child: current != null
+                      ? ChallengeCard(
+                          key: ValueKey(current.id),
+                          challenge: current,
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) =>
+                                  ChallengeDetailScreen(challenge: current),
+                            ),
+                          ),
+                        )
+                      : _buildStatus(theme, l10n),
+                ),
+                if (_failed && current != null) ...[
+                  const SizedBox(height: 12),
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      l10n.loadError,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.error,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            border: Border(
+              top: BorderSide(color: context.stratoTokens.hairline),
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+            child: FilledButton.icon(
+              onPressed: _loading ? null : _pickRandom,
+              icon: Icon(retrying ? Icons.refresh : Icons.shuffle),
+              label: Text(
+                (retrying
+                        ? l10n.retryButton
+                        : current == null
+                        ? l10n.randomButton
+                        : l10n.randomAgainButton)
+                    .toUpperCase(),
               ),
             ),
-          if (_failed && current != null) ...[
-            const SizedBox(height: 16),
-            Text(
-              l10n.loadError,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.error,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
-          const SizedBox(height: 24),
-          FilledButton.icon(
-            onPressed: _loading ? null : _pickRandom,
-            icon: const Icon(Icons.shuffle),
-            label: Text(
-              (current == null ? l10n.randomButton : l10n.randomAgainButton)
-                  .toUpperCase(),
-            ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
+  }
+
+  Widget _buildStatus(ThemeData theme, AppLocalizations l10n) {
+    if (_loading) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 48),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (_failed) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 48),
+        child: Semantics(
+          liveRegion: true,
+          child: Text(
+            l10n.loadError,
+            style: theme.textTheme.bodyLarge?.copyWith(
+              color: theme.colorScheme.error,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
+    return const SizedBox.shrink();
   }
 }

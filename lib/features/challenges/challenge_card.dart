@@ -42,12 +42,25 @@ class ChallengeCard extends StatelessWidget {
     return Card(
       child: InkWell(
         onTap: onTap,
+        borderRadius: BorderRadius.circular(2),
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(meta.toUpperCase(), style: theme.textTheme.labelMedium),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: Text(
+                      meta.toUpperCase(),
+                      style: theme.textTheme.labelMedium,
+                    ),
+                  ),
+                  if (onTap != null)
+                    Icon(Icons.arrow_outward, size: 16, color: tokens.muted),
+                ],
+              ),
               const SizedBox(height: 12),
               Text(
                 challenge.title.resolve(locale).toUpperCase(),
